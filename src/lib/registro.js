@@ -30,7 +30,8 @@ export function dataIso(d) {
 
 export function dataEstesa(d) {
   const iso = dataIso(d);
-  if (!iso) return d === 'DA VERIFICARE' ? 'Da verificare' : d;
+  // Una data non ancora nota (DA VERIFICARE nelle schede) non si mostra come lavoro in corso.
+  if (!iso) return d === 'DA VERIFICARE' ? 'non indicato' : d;
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
 }
 

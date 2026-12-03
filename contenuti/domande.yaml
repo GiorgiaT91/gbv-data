@@ -1,14 +1,11 @@
 # Le domande, nell'ordine in cui compaiono in home.
 # id: identificativo interno, usato nei nomi dei file; non cambia mai.
-# stato: pronta | in-verifica | in-lavorazione. Una domanda è "pronta" quando supera il
-#   criterio del Piano di progetto: numeri controllati, schede compilate,
-#   pagina leggibile su telefono, testi riletti. "in-verifica": pagina costruita,
-#   numeri da controllare sui siti originali (online con un avviso).
+# stato: pronta | in-lavorazione. Una domanda è "pronta" quando la sua pagina è online.
 # modello: corta (domande 1, 2, 3, 6: pagina generata da src/pages/domande/[indirizzo].astro).
 # indirizzo: solo per le domande pronte.
 # fonti: identificativi delle fonti (vedi contenuti/fonti.yaml).
 # home: la tessera della domanda in home. etichetta; numero (fonte, filtro, unita: percentuale se è una quota)
-#   oppure testo_numero (numero scritto a mano); descrizione; fonte_breve.
+#   oppure testo_numero (numero scritto a mano); descrizione. (fonte_breve non è più mostrato: dal 3/12/2026 la tessera non cita la fonte.)
 #   La prima domanda dell'elenco è la tessera grande, con cento punti.
 
 - id: 1
@@ -18,7 +15,7 @@
     numero: { fonte: istat-sicurezza-donne, unita: percentuale, filtro: { anno: 2025, periodo: nella_vita, indicatore: violenza, categoria: fisica_o_sessuale } }
     descrizione: "delle donne italiane fra 16 e 75 anni ha subito violenza fisica o sessuale almeno una volta nella vita."
     fonte_breve: "Istat · 2025"
-  stato: in-verifica
+  stato: pronta
   modello: corta
   indirizzo: /domande/quante-donne-subiscono-violenza/
   fonti: [istat-sicurezza-donne]
@@ -30,7 +27,7 @@
     numero: { fonte: istat-stereotipi-adulti, unita: percentuale, filtro: { anno: 2023, indicatore: almeno_uno, categoria: TRGENROL } }
     descrizione: "delle persone fra 18 e 74 anni è d'accordo con almeno uno stereotipo sui ruoli di genere."
     fonte_breve: "Istat · 2023"
-  stato: in-verifica
+  stato: pronta
   modello: corta
   indirizzo: /domande/in-che-contesto-nasce/
   fonti: [istat-stereotipi-adulti, istat-stereotipi-ragazzi]
@@ -42,7 +39,7 @@
     numero: { fonte: istat-1522, filtro: { anno: 2025, periodo: anno, indicatore: chiamate_valide, categoria: totale } }
     descrizione: "chiamate valide al numero antiviolenza 1522 nel 2025."
     fonte_breve: "Istat-DPO · 2025"
-  stato: in-verifica
+  stato: pronta
   modello: corta
   indirizzo: /domande/quante-chiedono-aiuto/
   fonti: [istat-1522, istat-centri-antiviolenza, istat-case-rifugio, salute-pronto-soccorso]
@@ -54,7 +51,7 @@
     numero: { fonte: interno-reati-spia, filtro: { anno: 2023, periodo: anno, territorio: Italia, indicatore: delitti_denunciati, categoria: maltrattamenti } }
     descrizione: "delitti di maltrattamenti in famiglia denunciati alle forze di polizia."
     fonte_breve: "Ministero dell'Interno · 2023"
-  stato: in-verifica
+  stato: pronta
   modello: corta
   indirizzo: /domande/cosa-succede-dopo-una-denuncia/
   fonti: [interno-reati-spia, giustizia-processi-condanne]

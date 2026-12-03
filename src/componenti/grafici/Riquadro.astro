@@ -11,10 +11,9 @@ const { titolo, sottotitolo, nota } = Astro.props;
 
 <style>
   .riquadro {
-    background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; padding: 28px;
+    background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio-pannello); padding: var(--pad-pannello);
     display: flex; flex-direction: column; gap: 16px; min-width: 0;
   }
   h2 { font-size: 20px; line-height: 1.25; }
   .sotto { font-size: 14px; color: var(--testo-2); }
-  @media (max-width: 640px) { .riquadro { padding: 20px; } }
 </style>

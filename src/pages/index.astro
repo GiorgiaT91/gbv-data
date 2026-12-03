@@ -18,7 +18,7 @@ const t = contenuto('pagine', 'home.yaml');
 
 // Nome breve dell'ente: la parte prima della virgola ("Ministero dell'Interno, Servizio…").
 const enteBreve = (e = '') => e.split(',')[0];
-const online = (d) => d.stato === 'pronta' || d.stato === 'in-verifica';
+const online = (d) => d.stato === 'pronta';
 
 // Il numero della tessera: letto dai dati (fonte + filtro) oppure scritto nel testo (es. "circa 100").
 function numeroHome(h = {}) {
@@ -63,7 +63,7 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
         return (
           <li class:list={['posto', d.forma]}>
             <Tag href={online(d) ? url(d.indirizzo) : undefined} class:list={['tessera', d.forma, { attiva: online(d) }]}>
-              {/* In cima l'etichetta e la freccia; né fonte né stato di verifica, spiegati nella pagina della domanda (Giorgia, 3/12/2026). */}
+              {/* In cima l'etichetta e la freccia; niente fonte, spiegata nella pagina della domanda (Giorgia, 3/12/2026). */}
               <span class="cima-t">
                 <span class="etichetta-t">{d.h.etichetta}</span>
                 {online(d) && <span class="vai" aria-hidden="true">→</span>}
@@ -112,13 +112,13 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
 </Layout>
 
 <style>
-  .mosaico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .mosaico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spazio-schede); }
   .posto { display: flex; min-width: 0; }
   .posto.grande { grid-row: span 2; }
 
   .tessera {
     flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;
-    padding: 16px 18px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px;
+    padding: var(--pad-scheda); background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio-scheda);
     color: var(--testo-3); text-decoration: none;
   }
   .tessera.attiva { color: var(--testo); }
@@ -153,7 +153,7 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   /* Apertura: titolo, sottotitolo e illustrazione su un'unica fascia lilla; le figure poggiano sul bordo in basso */
   .fascia {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: end;
-    background: var(--accento-chiaro); border-radius: 18px; overflow: hidden;
+    background: var(--accento-chiaro); border-radius: var(--raggio-pannello); overflow: hidden;
   }
   .fascia-testo { display: flex; flex-direction: column; gap: 18px; padding: 44px 0 48px 44px; align-self: center; min-width: 0; }
   .fascia h1 { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.08; color: var(--accento-scuro); }
@@ -166,7 +166,7 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   /* Il progetto in breve, su fondo scuro */
   .progetto {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px;
-    background: var(--accento-scuro); color: var(--su-scuro); border-radius: 18px; padding: 40px;
+    background: var(--accento-scuro); color: var(--su-scuro); border-radius: var(--raggio-pannello); padding: var(--pad-pannello);
   }
   .progetto-testo { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .progetto .etichetta { color: var(--lilla-medio); }
@@ -186,16 +186,14 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   @media (max-width: 900px) {
     .fascia { grid-template-columns: 1fr; }
     .fascia-testo { padding: 28px 22px 4px; }
-    .progetto { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+    .progetto { grid-template-columns: 1fr; padding: var(--pad-pannello); gap: 28px; }
   }
   @media (max-width: 900px) {
     .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
-    .progetto { padding: 22px; }
     .mosaico { grid-template-columns: 1fr; }
     .posto.grande { grid-row: auto; }
-    .tessera { padding: 14px 16px; }
     .testo { font-size: 19px; }
     .numero { font-size: 40px; }
     .grande .numero { font-size: 60px; }

@@ -4,7 +4,6 @@ import Layout from '../../componenti/Layout.astro';
 import InfograficaFonte from '../../componenti/InfograficaFonte.astro';
 import { scheda } from '../../lib/dati.js';
 import { fontiPronte, fonte, domanda as trovaDomanda, dataEstesa as data } from '../../lib/registro.js';
-import AvvisoVerifica from '../../componenti/AvvisoVerifica.astro';
 import { url } from '../../lib/url.js';
 
 export function getStaticPaths() {
@@ -13,14 +12,12 @@ export function getStaticPaths() {
 
 const s = scheda(Astro.params.id);
 const domanda = trovaDomanda(s.domanda);
-const inVerifica = fonte(s.id)?.in_verifica;
 ---
 <Layout titolo={`${s.ente} · ${s.nome}`} descrizione={s.titolo_messaggio} sezione="fonti">
   <section class="apertura">
     <a class="briciole" href={url('/fonti/')}>Le fonti / {s.ente}</a>
     <p class="meta">{s.ente} · {s.nome} · ultimo aggiornamento {data(s.ultimo_aggiornamento)}</p>
     <h1 class="titolo-fonte">{s.titolo_messaggio}</h1>
-    {inVerifica && <AvvisoVerifica />}
   </section>
 
   <div class="infografica">
@@ -35,7 +32,7 @@ const inVerifica = fonte(s.id)?.in_verifica;
       <div><dt>Che cosa viene contato</dt><dd>{s.cosa_viene_contato}</dd></div>
       <div><dt>Quando esce</dt><dd>{s.cadenza.charAt(0).toUpperCase() + s.cadenza.slice(1)}. Ultimo aggiornamento: {data(s.ultimo_aggiornamento)}. Prossimo: {data(s.prossimo_aggiornamento)}.</dd></div>
       <div><dt>Periodo coperto</dt><dd>{s.periodo_coperto}</dd></div>
-      <div><dt>Licenza</dt><dd>{s.licenza}</dd></div>
+      <div><dt>Licenza</dt><dd>{s.licenza === 'DA VERIFICARE' ? 'In via di definizione' : s.licenza}</dd></div>
     </dl>
     <a href={s.link_fonte}>Vai alla fonte originale</a>
   </section>
@@ -62,7 +59,7 @@ const inVerifica = fonte(s.id)?.in_verifica;
   .scheda-fonte div:first-child { border-top: 0; }
   dt { font-weight: 600; }
   dd { margin: 0; color: var(--testo-2); }
-  .limiti { background: var(--limiti-fondo); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+  .limiti { background: var(--limiti-fondo); border-radius: var(--raggio-pannello); padding: var(--pad-pannello); display: flex; flex-direction: column; gap: 12px; }
   .limiti h2 { font-size: 28px; color: var(--limiti-titolo); }
   .limiti ul { margin: 0; padding-left: 20px; color: var(--limiti-testo); display: flex; flex-direction: column; gap: 8px; }
   .nuove { margin: 0; padding: 0; list-style: none; }

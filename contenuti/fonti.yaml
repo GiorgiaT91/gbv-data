@@ -1,19 +1,15 @@
 # Le dodici fonti. L'ordine è quello delle domande in home.
 # id: nome della cartella in dati/ (per le fonti non ancora pronte, il nome previsto).
 # pronta: true quando dati/<id>/ contiene dati.csv e scheda.yaml e la fonte ha la sua infografica nel sito.
-# in_verifica: true finché Giorgia non ha controllato i numeri sui siti originali:
-#   la pagina è online con un avviso. Prima del lancio va tolto (o la fonte torna pronta: false).
 # Per le fonti pronte nome ed ente vengono letti da scheda.yaml.
 
 - id: istat-sicurezza-donne
   domanda: 1
   pronta: true
-  in_verifica: true
 
 - id: istat-stereotipi-adulti
   domanda: 6
   pronta: true
-  in_verifica: true
 
 - id: istat-stereotipi-ragazzi
   ente: "Istat"
@@ -24,12 +20,10 @@
 - id: istat-1522
   domanda: 2
   pronta: true
-  in_verifica: true
 
 - id: istat-centri-antiviolenza
   domanda: 2
   pronta: true
-  in_verifica: true
 
 - id: istat-case-rifugio
   ente: "Istat e Dipartimento per le Pari Opportunità"
@@ -46,12 +40,10 @@
 - id: interno-reati-spia
   domanda: 3
   pronta: true
-  in_verifica: true
 
 - id: giustizia-processi-condanne
   domanda: 3
   pronta: true
-  in_verifica: true
 
 - id: istat-omicidi
   domanda: 4

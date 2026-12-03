@@ -9,7 +9,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Layout from '../../componenti/Layout.astro';
-import AvvisoVerifica from '../../componenti/AvvisoVerifica.astro';
 import InfograficaFonte from '../../componenti/InfograficaFonte.astro';
 import Illustrazione from '../../componenti/Illustrazione.astro';
 import { PER_DOMANDA } from '../../lib/illustrazioni.js';
@@ -41,11 +40,10 @@ for (const [k, val] of Object.entries(ng.valori ?? {})) testoGrande = testoGrand
 
 const riquadri = t.fonti.voci.map((voce) => {
   const [ente, ...resto] = voce.etichetta.split(' · ');
-  return { ...voce, ente, nome: resto.join(' · ') || ente, inVerifica: fonte(voce.id)?.in_verifica, s: scheda(voce.id) };
+  return { ...voce, ente, nome: resto.join(' · ') || ente, s: scheda(voce.id) };
 });
 // Una sola fonte: l'infografica si vede subito, senza riquadro da aprire.
 const diretta = riquadri.length === 1;
-const inVerifica = riquadri.some((r) => r.inVerifica);
 ---
 <Layout titolo={t.domanda} descrizione={`${grande} ${testoGrande.replace(/\*\*/g, '')}`} sezione="domande">
   <section class="apertura con-disegno">
@@ -55,7 +53,6 @@ const inVerifica = riquadri.some((r) => r.inVerifica);
       <p class="grande">{grande}</p>
       <p class="attacco" set:html={fmt(testoGrande)} />
       <p class="nota">{ng.nota}</p>
-      {inVerifica && <AvvisoVerifica />}
     </div>
     <Illustrazione nome={PER_DOMANDA[d.id]} />
   </section>
@@ -138,15 +135,15 @@ const inVerifica = riquadri.some((r) => r.inVerifica);
   .domanda-titolo { font-size: clamp(30px, 5vw, 44px) !important; color: var(--testo-2); font-weight: 500; }
   .grande { font-family: var(--titoli); font-weight: 600; font-size: clamp(48px, 8vw, 72px); line-height: 1; color: var(--accento); }
   /* Riquadri delle fonti: stesso modello di componenti/infografiche/IstatStereotipi.astro */
-  .fonti-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; }
+  .fonti-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spazio-schede); align-items: stretch; }
   .fonte-box {
     all: unset; box-sizing: border-box; cursor: pointer; min-width: 0;
-    display: flex; flex-direction: column; gap: 12px; padding: 20px 24px;
-    background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; color: var(--testo);
+    display: flex; flex-direction: column; gap: 12px; padding: var(--pad-scheda);
+    background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio-scheda); color: var(--testo);
   }
   .fonte-box:hover { border-color: var(--accento); }
   .fonte-box:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
-  .fonte-box[aria-expanded="true"] { border: 2px solid var(--accento); padding: 19px 23px; background: var(--accento-chiaro); }
+  .fonte-box[aria-expanded="true"] { border-color: var(--accento); box-shadow: inset 0 0 0 1px var(--accento); background: var(--accento-chiaro); }
   .ente { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--testo-3); }
   .nome { font-family: var(--titoli); font-size: 22px; font-weight: 600; line-height: 1.2; }
   .fonte-piede { margin-top: auto; padding-bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid var(--bordo); font-size: 14px; color: var(--testo-3); }
@@ -190,5 +187,5 @@ const inVerifica = riquadri.some((r) => r.inVerifica);
   }
   .nuove { margin: 0; padding: 0; list-style: none; }
   .nuove li { font-family: var(--titoli); font-size: 21px; padding: 16px 0; border-top: 1px solid var(--bordo); }
-  @media (max-width: 640px) { .fonte-box { padding: 18px 20px; } .fonte-box[aria-expanded="true"] { padding: 17px 19px; } .nome { font-size: 20px; } .nuove li { font-size: 18px; } }
+  @media (max-width: 640px) { .nome { font-size: 20px; } .nuove li { font-size: 18px; } }
 </style>

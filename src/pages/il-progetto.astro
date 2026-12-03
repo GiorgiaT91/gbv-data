@@ -98,10 +98,10 @@ const collegamenti = [
 
   .principi {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spazio-schede);
   }
   .principi li {
-    background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 24px;
+    background: var(--carta); border: 1px solid var(--bordo); border-radius: var(--raggio-scheda); padding: var(--pad-scheda);
     display: flex; flex-direction: column; gap: 10px;
   }
   .principi .numero { font-family: var(--titoli); font-size: 32px; font-weight: 600; line-height: 1; color: var(--accento); }
@@ -112,7 +112,7 @@ const collegamenti = [
   .obiettivo { display: flex; flex-direction: column; gap: 8px; border-left: 3px solid var(--accento); padding-left: 20px; }
   .obiettivo-testo { font-family: var(--titoli); font-size: 22px; line-height: 1.35; color: var(--testo); }
 
-  .perimetro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .perimetro { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spazio-schede); }
   .perimetro h3 { font-size: 20px; }
   .perimetro ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--testo-2); }
   .non-fa { background: var(--grigio); }
