@@ -74,7 +74,8 @@ function figura(parent, x, base, o) {
   }
   if (o.mano) {
     const lato = o.mano === 'destra' ? 1 : -1;
-    mano(g(f, { transform: `translate(${lato * 38} ${cy + 26}) rotate(${lato * 10})` }), pelle, { simbolo: o.simbolo, manica: abito, braccio: 70 });
+    // La mano è ridotta (0,68) per stare in proporzione con la testa.
+    mano(g(f, { transform: `translate(${lato * 36} ${cy + 22}) rotate(${lato * 10}) scale(0.68)` }), pelle, { simbolo: o.simbolo, manica: abito, braccio: 110 });
   }
   if (o.telefono) {
     const m = g(f, { transform: `translate(30 ${cy + 8}) rotate(-12)` });
