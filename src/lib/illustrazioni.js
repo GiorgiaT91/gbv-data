@@ -23,7 +23,8 @@ let contatore = 0;
 const nuovoId = (base) => `${prefisso}-${base}-${contatore++}`;
 
 // Sfondo con angoli arrotondati; tutto ciò che si disegna dentro resta nei bordi.
-function scena(svg) {
+function scena(svg, fondo = true) {
+  if (!fondo) return g(svg);
   const id = nuovoId('bordo');
   el('rect', { width: 560, height: 340 }, el('clipPath', { id }, el('defs', {}, svg))).attr.rx = 18;
   el('rect', { width: 560, height: 340, rx: 18, fill: P.fondo }, svg);
@@ -205,12 +206,14 @@ export const PER_DOMANDA = { 1: 'sommerso', 6: 'generazioni', 2: 'chiamata', 3: 
 export const NOMI = Object.keys(DISEGNI);
 
 // Il disegno come testo SVG. Decorativo: nascosto ai lettori di schermo.
-export function illustrazione(nome) {
+// fondo: false toglie il riquadro lilla (per i disegni posati su un fondo dello stesso colore);
+// inquadratura: un viewBox diverso, per tagliare o allargare la scena.
+export function illustrazione(nome, { fondo = true, inquadratura = '0 0 560 340' } = {}) {
   const disegna = DISEGNI[nome];
   if (!disegna) return '';
   prefisso = nome;
   contatore = 0;
-  const svg = el('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 560 340', 'aria-hidden': 'true', focusable: 'false' });
-  disegna(scena(svg));
+  const svg = el('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: inquadratura, 'aria-hidden': 'true', focusable: 'false' });
+  disegna(scena(svg, fondo));
   return testo(svg);
 }
