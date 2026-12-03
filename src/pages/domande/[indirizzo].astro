@@ -11,6 +11,8 @@ import path from 'node:path';
 import Layout from '../../componenti/Layout.astro';
 import AvvisoVerifica from '../../componenti/AvvisoVerifica.astro';
 import InfograficaFonte from '../../componenti/InfograficaFonte.astro';
+import Illustrazione from '../../componenti/Illustrazione.astro';
+import { PER_DOMANDA } from '../../lib/illustrazioni.js';
 import { contenuto, richiesto, formatta, scheda } from '../../lib/dati.js';
 import { domande, fonte, dataEstesa as data } from '../../lib/registro.js';
 import { url } from '../../lib/url.js';
@@ -46,13 +48,16 @@ const diretta = riquadri.length === 1;
 const inVerifica = riquadri.some((r) => r.inVerifica);
 ---
 <Layout titolo={t.domanda} descrizione={`${grande} ${testoGrande.replace(/\*\*/g, '')}`} sezione="domande">
-  <section class="apertura">
-    <a class="briciole" href={url('/')}>Le domande</a>
-    <h1 class="domanda-titolo">{t.domanda}</h1>
-    <p class="grande">{grande}</p>
-    <p class="attacco" set:html={fmt(testoGrande)} />
-    <p class="nota">{ng.nota}</p>
-    {inVerifica && <AvvisoVerifica />}
+  <section class="apertura con-disegno">
+    <div class="apertura-testo">
+      <a class="briciole" href={url('/')}>Le domande</a>
+      <h1 class="domanda-titolo">{t.domanda}</h1>
+      <p class="grande">{grande}</p>
+      <p class="attacco" set:html={fmt(testoGrande)} />
+      <p class="nota">{ng.nota}</p>
+      {inVerifica && <AvvisoVerifica />}
+    </div>
+    <Illustrazione nome={PER_DOMANDA[d.id]} />
   </section>
 
   <section class="sezione">

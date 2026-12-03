@@ -1,5 +1,6 @@
 ---
-// Home: le domande come mosaico di tessere (scelta di Giorgia, 19/11/2026).
+// Home: apertura con titolo esplicativo, scorciatoie alle domande e illustrazione (3/12/2026);
+// poi le domande come mosaico di tessere (scelta di Giorgia, 19/11/2026), il progetto in breve e le fonti.
 // Ogni tessera mostra la domanda e il suo numero principale; testi e filtri sono in contenuti/domande.yaml (blocco "home").
 // La prima domanda è la tessera grande, con cento punti.
 import Layout from '../componenti/Layout.astro';
@@ -7,6 +8,13 @@ import { url } from '../lib/url.js';
 import { domande, fonte } from '../lib/registro.js';
 import { valore, formatta } from '../lib/dati.js';
 import { percentuale } from '../lib/colori.js';
+import { contenuto } from '../lib/dati.js';
+import { fontiPronte } from '../lib/registro.js';
+import { fmt } from '../lib/testo.js';
+import Illustrazione from '../componenti/Illustrazione.astro';
+
+// Testi dell'apertura, del progetto in breve e della riga delle fonti: contenuti/pagine/home.yaml.
+const t = contenuto('pagine', 'home.yaml');
 
 // Nome breve dell'ente: la parte prima della virgola ("Ministero dell'Interno, Servizio…").
 const enteBreve = (e = '') => e.split(',')[0];
@@ -34,11 +42,27 @@ const elenco = domande().map((d, i) => {
   };
 });
 const pronte = elenco.filter((d) => d.stato === 'pronta').length;
+// Gli enti delle fonti pronte, una volta sola ciascuno.
+// "Ministero dell'Interno e Istat" conta come due enti.
+const enti = [...new Set(fontiPronte().flatMap((f) => enteBreve(f.ente).split(' e ').map((e) => e.trim())))];
+// Forme delle scorciatoie (le stesse delle infografiche), a rotazione.
+const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
 ---
 <Layout descrizione="Che cosa sappiamo sulla violenza di genere e sui femminicidi in Italia, e che cosa non sappiamo." sezione="domande">
-  <section class="apertura">
-    <h1>Che cosa sappiamo sulla violenza contro le donne in Italia?</h1>
-    <p class="attacco">Cinque domande. Per ognuna, il numero con cui oggi si prova a rispondere e le domande che quel numero lascia aperte.</p>
+  <section class="apertura con-disegno">
+    <div class="apertura-testo">
+      <h1>{t.titolo}</h1>
+      <p class="attacco" set:html={fmt(t.attacco)} />
+      <nav class="accesso" aria-label={t.scorciatoie}>
+        <span class="etichetta">{t.scorciatoie}</span>
+        <ul class="scorciatoie">
+          {elenco.filter(online).map((d, i) => (
+            <li><a href={url(d.indirizzo)}><span class:list={['forma', FORME[i % FORME.length]]} aria-hidden="true"></span>{d.testo}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <Illustrazione nome="insieme" />
   </section>
 
   <section class="sezione" aria-labelledby="titolo-domande">
@@ -75,6 +99,29 @@ const pronte = elenco.filter((d) => d.stato === 'pronta').length;
       <p class="nota">Le domande in lavorazione vengono pubblicate quando i loro dati sono stati controllati sugli originali. Ogni novità è registrata in <a href={url('/cosa-e-cambiato/')}>Cosa è cambiato</a>.</p>
     )}
   </section>
+
+  <section class="progetto" aria-labelledby="titolo-progetto">
+    <div class="progetto-testo">
+      <span class="etichetta">{t.progetto.etichetta}</span>
+      <h2 id="titolo-progetto">{t.progetto.titolo}</h2>
+      <p class="sigla" set:html={fmt(t.progetto.sigla)} />
+      <p>{t.progetto.testo}</p>
+    </div>
+    <div class="progetto-testo">
+      <ul class="principi">
+        {t.progetto.principi.map((p, i) => (
+          <li><span class:list={['forma', FORME[i % FORME.length]]} aria-hidden="true"></span>{p}</li>
+        ))}
+      </ul>
+      <a class="link-chiaro" href={url('/il-progetto/')}>{t.progetto.link} →</a>
+    </div>
+  </section>
+
+  <nav class="fonti-riga" aria-label={t.fonti.titolo}>
+    <b>{t.fonti.titolo}</b>
+    {enti.map((e) => <span>{e}</span>)}
+    <a href={url('/fonti/')}>{t.fonti.link} →</a>
+  </nav>
 </Layout>
 
 <style>
@@ -118,10 +165,48 @@ const pronte = elenco.filter((d) => d.stato === 'pronta').length;
   .punti i { aspect-ratio: 1; border-radius: 50%; background: var(--accento); }
   .punti i.si { background: var(--su-scuro); }
 
+  /* Accesso diretto alle domande, sotto il titolo */
+  .accesso { display: flex; flex-direction: column; gap: 10px; }
+  .scorciatoie { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .scorciatoie a {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--testo);
+    background: var(--carta); border: 1px solid var(--bordo); border-radius: 999px; padding: 8px 14px; font-size: 15px; font-weight: 500; line-height: 1.3;
+  }
+  .scorciatoie a:hover { border-color: var(--accento); }
+  .forma { flex: none; width: 11px; height: 11px; background: var(--accento); }
+  .forma.quadrato { border-radius: 2px; }
+  .forma.cerchio { border-radius: 50%; }
+  .forma.rombo { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 13px; height: 13px; }
+  .forma.triangolo { clip-path: polygon(50% 4%, 100% 96%, 0 96%); width: 13px; height: 12px; }
+
+  /* Il progetto in breve, su fondo scuro */
+  .progetto {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px;
+    background: var(--accento-scuro); color: var(--su-scuro); border-radius: 18px; padding: 40px;
+  }
+  .progetto-testo { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .progetto .etichetta { color: var(--lilla-medio); }
+  .progetto h2 { font-size: 30px; }
+  .progetto p { color: var(--scala-2); }
+  .progetto .sigla { font-family: var(--titoli); font-size: 18px; color: var(--su-scuro); }
+  .progetto .sigla :global(strong) { font-weight: 500; color: var(--lilla-medio); }
+  .principi { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .principi li { display: flex; gap: 12px; align-items: baseline; line-height: 1.45; }
+  .principi .forma { background: var(--scala-2); transform: translateY(1px); }
+  .link-chiaro { color: var(--su-scuro); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--lilla-medio); align-self: flex-start; padding-bottom: 2px; }
+  .link-chiaro:hover { color: var(--lilla-medio); }
+
+  .fonti-riga { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-size: 15px; color: var(--testo-2); border-top: 1px solid var(--bordo); padding-top: 20px; }
+  .fonti-riga b { font-weight: 600; color: var(--testo); }
+
+  @media (max-width: 900px) {
+    .progetto { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+  }
   @media (max-width: 900px) {
     .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
+    .progetto { padding: 22px; }
     .mosaico { grid-template-columns: 1fr; }
     .posto.grande { grid-row: auto; }
     .tessera { padding: 18px; }

@@ -1,0 +1,13 @@
+---
+// Illustrazione decorativa (home e apertura delle domande). I disegni sono in src/lib/illustrazioni.js.
+import { illustrazione } from '../lib/illustrazioni.js';
+
+const { nome, classe = '' } = Astro.props;
+const svg = illustrazione(nome);
+---
+{svg && <div class:list={['illustrazione', classe]} aria-hidden="true" set:html={svg} />}
+
+<style>
+  .illustrazione { min-width: 0; }
+  .illustrazione :global(svg) { display: block; width: 100%; height: auto; }
+</style>

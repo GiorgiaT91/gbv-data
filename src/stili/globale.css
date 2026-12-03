@@ -70,7 +70,9 @@ p { margin: 0; }
 /* Testata */
 .testata { padding: 20px 0; }
 .testata .contenitore { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.logo { font-family: var(--titoli); font-weight: 600; font-size: 20px; text-decoration: none; color: var(--testo); }
+.logo { display: flex; flex-direction: column; line-height: 1.2; text-decoration: none; color: var(--testo); }
+.logo b { font-family: var(--titoli); font-weight: 600; font-size: 18px; }
+.logo span { font-size: 12px; color: var(--testo-3); }
 .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; }
 .menu a { text-decoration: none; }
 .menu a[aria-current='page'] { font-weight: 600; color: var(--testo); border-bottom: 2px solid var(--accento); padding-bottom: 4px; }
@@ -87,6 +89,15 @@ main { padding: 32px 0 80px; }
 .domanda { font-family: var(--titoli); font-size: 24px; color: var(--testo-2); }
 .apertura h1 { font-size: clamp(40px, 7vw, 56px); line-height: 1.05; }
 .attacco { font-size: 19px; line-height: 1.65; color: var(--testo-2); }
+
+/* Apertura con illustrazione (home e domande): testo a sinistra, disegno a destra;
+   su telefono il disegno va sopra, come copertina. Disegni in src/lib/illustrazioni.js. */
+.apertura.con-disegno { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 40px; align-items: center; }
+.apertura-testo { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 760px) {
+  .apertura.con-disegno { grid-template-columns: 1fr; gap: 20px; }
+  .apertura.con-disegno .illustrazione { order: -1; }
+}
 
 /* Sezioni */
 .sezione { display: flex; flex-direction: column; gap: 24px; }

@@ -3,6 +3,7 @@ import Layout from '../../componenti/Layout.astro';
 import SelettoreSituazioni from '../../componenti/SelettoreSituazioni.astro';
 import NumeroFonte from '../../componenti/NumeroFonte.astro';
 import BoxFonte from '../../componenti/BoxFonte.astro';
+import Illustrazione from '../../componenti/Illustrazione.astro';
 import { valore, richiesto, contenuto, scheda } from '../../lib/dati.js';
 import { url } from '../../lib/url.js';
 import { fmt } from '../../lib/testo.js';
@@ -35,12 +36,15 @@ const schede = Object.fromEntries([ISTAT, INTERNO, NUDM].map((id) => [id, scheda
 const testoBoxIstat = istatChiuso === undefined ? `${t.box_fonti.voci[0].testo} Ultimo dato: ${A1 - 1}.` : `${t.box_fonti.voci[0].testo} Ultimo dato: ${A1}.`;
 ---
 <Layout titolo={t.domanda} descrizione={t.attacco} sezione="domande">
-  <section class="apertura">
-    <a class="briciole" href={url('/')}>Le domande</a>
-    <p class="domanda">{t.domanda}</p>
-    <h1>{t.titolo}</h1>
-    {t.punto_fermo && <p class="punto-fermo" set:html={fmt(t.punto_fermo)} />}
-    <p class="attacco" set:html={fmt(t.attacco)} />
+  <section class="apertura con-disegno">
+    <div class="apertura-testo">
+      <a class="briciole" href={url('/')}>Le domande</a>
+      <p class="domanda">{t.domanda}</p>
+      <h1>{t.titolo}</h1>
+      {t.punto_fermo && <p class="punto-fermo" set:html={fmt(t.punto_fermo)} />}
+      <p class="attacco" set:html={fmt(t.attacco)} />
+    </div>
+    <Illustrazione nome="ricordo" />
   </section>
 
   <section class="sezione" aria-labelledby="regole">

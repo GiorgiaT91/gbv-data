@@ -45,3 +45,20 @@ export const PERIODI_SFONDO = {
 export function quota(parte, totale, decimali = 1) {
   return `${percentuale((100 * parte) / totale, decimali)}%`;
 }
+
+// Illustrazioni (src/lib/illustrazioni.js). I primi sei sono colori del sito (stessi valori di globale.css);
+// crema, stelo, carnagioni e capelli esistono solo nei disegni.
+export const ILL = {
+  fondo: '#F1ECF6',       // = --accento-chiaro
+  viola: '#5A2D82',       // = --accento
+  scuro: '#2E1748',       // = --accento-scuro
+  lilla: '#A993D3',       // = --scala-3
+  lillaChiaro: '#D3C6EA', // = --scala-2
+  medio: '#7A5DB5',       // = --scala-4
+  bianco: '#FFFFFF',
+  crema: '#FBF5EC',
+  stelo: '#6E7F5E',       // gambo e foglia del fiore
+  bianchi: '#C9C4CC',     // capelli bianchi
+  pelle: ['#F1C7A1', '#D49A73', '#A86A43', '#7B4B2C', '#5B3621'],
+  capelli: ['#1F1A24', '#3A2A22', '#24181F', '#5A3A28', '#141218'],
+};

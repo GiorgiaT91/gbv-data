@@ -1,0 +1,22 @@
+# Testi della home (scelti il 27/11-3/12/2026, mockup "Nuova home GBV-Data").
+# Le tessere delle domande restano in contenuti/domande.yaml (blocco "home"). **testo** = grassetto.
+
+titolo: "Che cosa dicono i dati sulla violenza di genere in Italia"
+attacco: "Cinque domande. Per ognuna, i numeri con cui oggi si prova a rispondere, che cosa contano e che cosa lasciano fuori."
+scorciatoie: "Vai a una domanda"
+
+progetto:
+  etichetta: "Il progetto"
+  titolo: "Raccogliere i dati, metterli in ordine e renderli accessibili."
+  sigla: "GBV-Data sta per **Gender-Based Violence Data**, dati sulla violenza di genere."
+  testo: "I dati ci sono, ma sono sparsi fra enti diversi, in tavole pensate per chi le sa leggere. Il sito li raccoglie e li rende leggibili anche a chi non è del mestiere. Non produce numeri propri."
+  principi:
+    - "Ogni numero ha una fonte, un periodo, una definizione."
+    - "Numeri diversi non sono numeri sbagliati, e anche ciò che manca è un dato."
+    - "Le vittime sono persone: solo dati aggregati, nessun nome."
+    - "Dati e codice aperti, con la data dell'ultima verifica."
+  link: "Leggi il progetto completo"
+
+fonti:
+  titolo: "Le fonti"
+  link: "Tutte le fonti"
