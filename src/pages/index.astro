@@ -5,7 +5,7 @@
 // La prima domanda è la tessera grande, con cento punti.
 import Layout from '../componenti/Layout.astro';
 import { url } from '../lib/url.js';
-import { domande, fonte } from '../lib/registro.js';
+import { domande } from '../lib/registro.js';
 import { valore, formatta } from '../lib/dati.js';
 import { percentuale } from '../lib/colori.js';
 import { contenuto } from '../lib/dati.js';
@@ -32,12 +32,10 @@ function numeroHome(h = {}) {
 
 const elenco = domande().map((d, i) => {
   const h = d.home ?? {};
-  const enti = [...new Set(d.fonti.filter((id) => fonte(id)?.pronta).map((id) => enteBreve(fonte(id).ente)))];
   return {
     ...d,
     h,
     numero: online(d) ? numeroHome(h) : null,
-    piede: h.fonte_breve ?? enti.join(' · '),
     forma: h.forma ?? (i === 0 ? 'grande' : 'normale'),
   };
 });
@@ -54,7 +52,7 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
       <h1>{t.titolo}</h1>
       <p class="attacco" set:html={fmt(t.attacco)} />
     </div>
-    <Illustrazione nome="insieme" fondo={false} inquadratura="-40 60 600 280" />
+    <Illustrazione nome="insieme" fondo={false} inquadratura="-20 66 600 270" />
   </section>
 
   <section class="sezione" aria-labelledby="titolo-domande">
@@ -75,8 +73,9 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
               )}
               {online(d) && d.h.descrizione && <p class="cosa">{d.h.descrizione}</p>}
               <span class="piede-t">
+                {/* La fonte non si ripete qui: è spiegata nella pagina della domanda (Giorgia, 3/12/2026). */}
                 {online(d) ? (
-                  <span class="fonti">{d.piede}{d.stato === 'in-verifica' && <span class="verifica"> · in verifica</span>}</span>
+                  d.stato === 'in-verifica' ? <span class="verifica">In verifica</span> : <span />
                 ) : (
                   <span class="stato">In lavorazione</span>
                 )}
@@ -122,8 +121,8 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   .posto.grande { grid-row: span 2; }
 
   .tessera {
-    flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;
-    padding: 22px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px;
+    flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    padding: 18px 20px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px;
     color: var(--testo-3); text-decoration: none;
   }
   .tessera.attiva { color: var(--testo); }
@@ -131,13 +130,12 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   .etichetta-t { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accento); }
   .testo { font-family: var(--titoli); font-size: 21px; font-weight: 500; line-height: 1.2; }
   .numero {
-    font-family: var(--titoli); font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -0.02em;
+    font-family: var(--titoli); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums; color: var(--accento);
   }
   .cosa { font-size: 15px; line-height: 1.45; color: var(--testo-2); }
-  .piede-t { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fonti { font-size: 13px; color: var(--testo-3); }
-  .verifica { color: var(--attenzione); font-weight: 500; }
+  .piede-t { margin-top: auto; padding-top: 2px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .verifica { font-size: 13px; color: var(--attenzione); font-weight: 500; }
   .vai { font-size: 20px; color: var(--accento); }
   .stato {
     font-size: 13px; font-weight: 500; color: var(--testo-3); background: var(--grigio);
@@ -150,7 +148,7 @@ const FORME = ['quadrato', 'cerchio', 'rombo', 'triangolo'];
   .grande .etichetta-t { color: var(--lilla-medio); }
   .grande .testo { font-size: 26px; }
   .grande .numero { font-size: 72px; color: var(--su-scuro); }
-  .grande .cosa, .grande .fonti { color: var(--scala-2); }
+  .grande .cosa { color: var(--scala-2); }
   .grande .verifica { color: var(--scala-2); }
   .grande .vai { color: var(--su-scuro); }
   .punti { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; max-width: 230px; margin-block: 4px; }

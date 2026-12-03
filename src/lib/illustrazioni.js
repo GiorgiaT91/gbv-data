@@ -32,21 +32,6 @@ function scena(svg, fondo = true) {
 }
 
 // ---------- Elementi ----------
-// Mano aperta, palmo verso chi guarda, centrata in (0,0). Il simbolo ♀ è facoltativo.
-function mano(parent, pelle, { simbolo = false, manica = null, braccio = 60 } = {}) {
-  const h = g(parent);
-  if (manica) el('rect', { x: -15, y: 30, width: 30, height: braccio + 40, rx: 8, fill: manica }, h);
-  el('rect', { x: -11, y: 10, width: 22, height: 30, rx: 6, fill: pelle }, h);
-  el('line', { x1: -10, y1: 10, x2: -27, y2: -10, stroke: pelle, 'stroke-width': 10, 'stroke-linecap': 'round' }, h);
-  [[-13, 26], [-4.5, 32], [4.5, 30], [13, 23]].forEach(([ox, l]) => el('rect', { x: ox - 4.3, y: -12 - l, width: 8.6, height: l + 12, rx: 4.3, fill: pelle }, h));
-  el('rect', { x: -17.5, y: -18, width: 35, height: 36, rx: 12, fill: pelle }, h);
-  if (simbolo) {
-    el('circle', { cx: 0, cy: -4, r: 5, fill: 'none', stroke: P.crema, 'stroke-width': 1.8 }, h);
-    el('path', { d: 'M0 1V12M-3.5 7.5H3.5', stroke: P.crema, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, h);
-  }
-  return h;
-}
-
 // Figura a mezzo busto; base = dove finisce il busto.
 function figura(parent, x, base, o) {
   const { pelle, capelli, abito, stile, scala = 1.3, specchio = false } = o;
@@ -71,11 +56,6 @@ function figura(parent, x, base, o) {
     el('path', { d: `M-24 ${cy}Q-26 ${cy - 36} 0 ${cy - 36}Q26 ${cy - 36} 24 ${cy}`, fill: 'none', stroke: P.scuro, 'stroke-width': 4 }, f);
     el('rect', { x: -30, y: cy - 8, width: 10, height: 18, rx: 4, fill: P.scuro }, f);
     el('path', { d: `M-25 ${cy + 8}Q-22 ${cy + 26} -6 ${cy + 24}`, fill: 'none', stroke: P.scuro, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, f);
-  }
-  if (o.mano) {
-    const lato = o.mano === 'destra' ? 1 : -1;
-    // La mano è ridotta (0,68) per stare in proporzione con la testa.
-    mano(g(f, { transform: `translate(${lato * 36} ${cy + 22}) rotate(${lato * 10}) scale(0.68)` }), pelle, { simbolo: o.simbolo, manica: abito, braccio: 110 });
   }
   if (o.telefono) {
     const m = g(f, { transform: `translate(30 ${cy + 8}) rotate(-12)` });
@@ -128,18 +108,49 @@ function brusio(parent, fattore = 1) {
   });
 }
 
+// ---------- Busto morbido (home, scelto il 3/12/2026) ----------
+// Di fronte, senza mani: le braccia sono solo una piega più scura dell'abito lungo i fianchi.
+const OMBRA = { fill: P.scuro, 'fill-opacity': 0.13 };
+const CAPELLI_DIETRO = {
+  onde: (f, c) => el('path', { d: 'M-24 -158C-30 -190 30 -194 26 -156C34 -124 20 -112 34 -84C12 -92 -10 -94 -32 -84C-20 -110 -34 -124 -24 -158Z', fill: c }, f),
+  vento: (f, c) => el('path', { d: 'M-22 -162C-10 -190 32 -184 26 -152C42 -132 74 -122 96 -116C66 -112 34 -116 16 -124Z', fill: c }, f),
+  nuvola: (f, c) => [[-20, -168], [0, -178], [20, -168], [-27, -148], [27, -148], [-24, -128], [24, -128], [-12, -180], [12, -180]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 15, fill: c }, f)),
+  chignon: (f, c) => el('circle', { cx: 6, cy: -182, r: 13, fill: c }, f),
+};
+const ONDA = 'M-24 -134C-30 -194 30 -194 24 -134C20 -150 8 -158 -2 -154C-12 -158 -20 -150 -24 -134Z';
+const CAPELLI_DAVANTI = {
+  onde: ONDA,
+  chignon: ONDA,
+  vento: 'M-24 -134C-30 -194 30 -194 24 -138C16 -154 2 -160 -10 -152C-16 -150 -22 -144 -24 -134Z',
+  nuvola: 'M-22 -140C-20 -190 20 -190 22 -140C10 -156 -10 -156 -22 -140Z',
+  caschetto: 'M-26 -126C-32 -196 32 -196 26 -126C20 -134 22 -158 2 -162C-18 -158 -20 -134 -26 -126Z',
+};
+function busto(parent, x, base, { pelle, capelli, abito, stile, inclina = 0, scala = 1.15 }) {
+  const f = g(parent, { transform: `translate(${x} ${base}) scale(${scala})` });
+  el('path', { d: 'M-60 0C-62 -50 -54 -88 -24 -100Q0 -106 24 -100C54 -88 62 -50 60 0Z', fill: abito }, f);
+  el('path', { d: 'M-40 -95C-56 -82 -62 -44 -60 0H-44C-46 -34 -44 -66 -34 -88Z', ...OMBRA }, f);
+  el('path', { d: 'M40 -95C56 -82 62 -44 60 0H44C46 -34 44 -66 34 -88Z', ...OMBRA }, f);
+  el('path', { d: 'M-10 -96C-10 -106 -9 -114 -8 -122H8C9 -114 10 -106 10 -96Q0 -91 -10 -96Z', fill: pelle }, f);
+  el('path', { d: 'M-10 -100Q0 -94 10 -100L10 -104Q0 -99 -10 -104Z', ...OMBRA }, f);
+  const testa = g(f, { transform: `rotate(${inclina} 0 -112)` });
+  CAPELLI_DIETRO[stile]?.(testa, capelli);
+  el('ellipse', { cx: 0, cy: -146, rx: 22, ry: 26, fill: pelle }, testa);
+  el('path', { d: CAPELLI_DAVANTI[stile], fill: capelli }, testa);
+  return f;
+}
+
 const T = [P.crema, P.lilla, P.viola, P.lillaChiaro, P.medio];
 const S = ['chignon', 'lunghi', 'caschetto', 'ricci', 'coda', 'corti'];
 
 // ---------- I disegni ----------
 const DISEGNI = {
-  // Home: cinque donne diverse, tre alzano la mano con il simbolo ♀
+  // Home: cinque donne diverse, spalla a spalla su due file; una ha i capelli grigi
   insieme(c) {
-    figura(c, 62, 350, { pelle: P.pelle[3], capelli: P.capelli[0], abito: P.crema, stile: 'chignon', mano: 'destra', simbolo: true });
-    figura(c, 172, 362, { pelle: P.pelle[1], capelli: P.capelli[1], abito: P.lilla, stile: 'lunghi' });
-    figura(c, 282, 346, { pelle: P.pelle[0], capelli: P.capelli[3], abito: P.viola, stile: 'caschetto', mano: 'sinistra', simbolo: true });
-    figura(c, 392, 366, { pelle: P.pelle[4], capelli: P.capelli[2], abito: P.lillaChiaro, stile: 'ricci' });
-    figura(c, 500, 352, { pelle: P.pelle[2], capelli: P.capelli[4], abito: P.crema, stile: 'coda', mano: 'sinistra', simbolo: true });
+    busto(c, 145, 332, { pelle: P.pelle[1], capelli: P.bianchi, abito: P.lilla, stile: 'caschetto', inclina: 4, scala: 1.12 });
+    busto(c, 360, 328, { pelle: P.pelle[4], capelli: P.capelli[2], abito: P.lillaChiaro, stile: 'nuvola', inclina: -3, scala: 1.12 });
+    busto(c, 45, 352, { pelle: P.pelle[3], capelli: P.capelli[0], abito: P.crema, stile: 'chignon', inclina: -5, scala: 1.2 });
+    busto(c, 252, 350, { pelle: P.pelle[0], capelli: P.capelli[3], abito: P.viola, stile: 'caschetto', inclina: 3, scala: 1.2 });
+    busto(c, 468, 354, { pelle: P.pelle[2], capelli: P.capelli[4], abito: P.crema, stile: 'vento', inclina: -4, scala: 1.2 });
   },
   // Domanda 1: cinque donne sopra la linea dell'acqua, sotto altre donne, di più e sfumate
   sommerso(c) {
