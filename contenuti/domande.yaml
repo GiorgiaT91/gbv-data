@@ -1,7 +1,8 @@
 # Le domande, nell'ordine in cui compaiono in home.
 # id: identificativo interno, usato nei nomi dei file; non cambia mai.
 # stato: pronta | in-lavorazione. Una domanda è "pronta" quando la sua pagina è online.
-# modello: corta (domande 1, 2, 3, 6: pagina generata da src/pages/domande/[indirizzo].astro).
+# modello: corta (domande 2, 3, 6: pagina generata da src/pages/domande/[indirizzo].astro);
+#   racconto (domanda 1, dal 13/12/2026: pagina src/pages/domande/quante-donne-subiscono-violenza.astro).
 # indirizzo: solo per le domande pronte.
 # fonti: identificativi delle fonti (vedi contenuti/fonti.yaml).
 # home: la tessera della domanda in home. etichetta; numero (fonte, filtro, unita: percentuale se è una quota)
@@ -16,7 +17,7 @@
     descrizione: "delle donne italiane fra 16 e 75 anni ha subito violenza fisica o sessuale almeno una volta nella vita."
     fonte_breve: "Istat · 2025"
   stato: pronta
-  modello: corta
+  modello: racconto
   indirizzo: /domande/quante-donne-subiscono-violenza/
   fonti: [istat-sicurezza-donne]
 

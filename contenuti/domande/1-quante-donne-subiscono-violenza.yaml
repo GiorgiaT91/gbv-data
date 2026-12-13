@@ -1,35 +1,239 @@
-# Domanda 1 — testi della pagina (versione 0.1, 17 novembre 2026). Pagina corta.
-# Proposta del 14/11 con le scelte prese per difetto: cittadinanza e regioni fuori (per il 2025 ci sono solo le italiane).
+# Domanda 1 — testi della pagina «Cento donne» (racconto a scorrimento, 13/12/2026).
+# Pagina: src/pages/domande/quante-donne-subiscono-violenza.astro, componente src/componenti/CentoDonne.astro.
+#
+# Ogni passo mostra 100 pallini e una scheda. I numeri NON si scrivono a mano: vengono da
+# dati/istat-sicurezza-donne/dati.csv tramite i filtri.
+#   Filtro: { anno, pop (popolazione), periodo, forma } più, se servono, autore, dimensione, gruppo
+#   (se mancano valgono qualsiasi / totale / totale). Se un dato manca, la costruzione del sito si ferma.
+#   livelli: dal più interno al più esterno; ogni livello è un valore cumulativo (per esempio 12 mesi dentro 5 anni dentro la vita).
+#            colore: scuro | pieno | medio | chiaro. Il numero grande è l'ultimo livello, arrotondato.
+#   confronto: un valore mostrato come contorno sui pallini (facoltativo).
+#   valori: numeri da usare nei testi con {nome}; decimali: 1 per scriverli con la virgola (31,5), altrimenti interi.
+#           {n} è sempre il numero grande del passo.
+#   margine: margine d'errore al 95% del valore principale, in punti (dalla pre-analisi:
+#            WebApp/analisi/sicurezza-donne/tabelle/02_valori_con_margine.csv). Si scrive a mano.
+#   anni: confronto 2006 · 2014 · 2025 (tre filtri in tappe) oppure solo_2025: true.
+# Nei testi **così** è in evidenza.
 
 numero: 1
 indirizzo: quante-donne-subiscono-violenza
 domanda: "Quante donne subiscono violenza?"
+attacco: "Cento donne, un passo alla volta. Ogni passo è un dato Istat del 2025; da ognuno si apre il confronto con il 2006 e il 2014 e i limiti del dato."
+inizia: "Inizia"
 
-numero_grande:
+fonte_anni: "2006: report Istat 2014, prospetto 8 · 2014: banca dati Istat · 2025: report Istat del 25/11/2026"
+
+passi:
+  - id: vita
+    chip: "Nella vita"
+    etichetta: "Quante"
+    base: "Su **100 donne** fra 16 e 75 anni"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale }, colore: chiaro, etichetta: "nella vita" }
+    valori:
+      fisica: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica }
+      sessuale: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: sessuale }
+      stupro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato }
+    titolo: "**{n} donne su 100** hanno subìto almeno una violenza fisica o sessuale nel corso della vita."
+    testo: "Fisica {fisica} su 100, sessuale {sessuale}, stupro o tentato stupro {stupro}."
+    fonte: "Istat 2025 · donne 16-75 · report del 25/11/2026, prospetto 1"
+    margine: 1.0
+    anni:
+      titolo: "Nella vita"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: nella_vita, forma: fisica_o_sessuale }
+        - { anno: 2014, pop: tutte_16_70, periodo: nella_vita, forma: fisica_o_sessuale }
+        - { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale }
+      eta: "Il 2006 e il 2014 contano le donne fra 16 e 70 anni, il 2025 fra 16 e 75: i tre valori non sono del tutto confrontabili."
+      lettura: "Più o meno lo stesso valore in tutte e tre le indagini."
+    limiti:
+      - "Violenza riferita in intervista, dai 16 anni in su."
+      - "Non sommare le forme: una donna può averne subite più d'una."
+
+  - id: recente
+    chip: "Di recente"
+    etichetta: "Quando"
+    base: "Su **100 donne** fra 16 e 75 anni"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: ultimi_12_mesi, forma: fisica_o_sessuale }, colore: scuro, etichetta: "ultimi 12 mesi" }
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: ultimi_5_anni, forma: fisica_o_sessuale }, colore: medio, etichetta: "ultimi 5 anni" }
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale }, colore: chiaro, etichetta: "prima" }
+    valori:
+      cinque: { anno: 2025, pop: tutte_16_75, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+      dodici: { anno: 2025, pop: tutte_16_75, periodo: ultimi_12_mesi, forma: fisica_o_sessuale }
+      cinque_d: { anno: 2025, pop: tutte_16_75, periodo: ultimi_5_anni, forma: fisica_o_sessuale, decimali: 1 }
+      dodici_d: { anno: 2025, pop: tutte_16_75, periodo: ultimi_12_mesi, forma: fisica_o_sessuale, decimali: 1 }
+    numero: cinque
+    titolo: "Per **{cinque} su 100** è successo negli ultimi 5 anni, per **{dodici}** negli ultimi 12 mesi."
+    testo: "La violenza nella vita non è tutta passata: una parte è recente."
+    fonte: "Istat 2025 · donne 16-75 · report del 25/11/2026, prospetto 1 · {cinque_d}% e {dodici_d}%"
+    margine_testo: "5 anni ± 0,6 punti, 12 mesi ± 0,4"
+    anni:
+      titolo: "Ultimi 5 anni (16-70)"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+        - { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+        - { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+      eta: "Qui le età sono le stesse nei tre anni (16-70)."
+      lettura: "Calo fra 2006 e 2014 (oltre il margine d'errore); fra 2014 e 2025 più o meno stabile."
+    limiti:
+      - "I periodi sono uno dentro l'altro: non si sommano."
+      - "Per i 12 mesi il 2025 non ha i dettagli per gruppo."
+
+  - id: ex
+    chip: "Ex partner"
+    etichetta: "Chi è l'autore"
+    base: "Su **100 donne che hanno un ex**"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, autore: ex_partner }, colore: pieno, etichetta: "violenza dall'ex" }
+    valori:
+      stupro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato, autore: ex_partner, decimali: 1 }
+    titolo: "Fra le donne che hanno avuto un ex, **quasi 1 su 5** ha subìto violenza da lui."
+    testo: "Stupro o tentato stupro dall'ex: {stupro} su 100."
+    fonte: "Istat 2025 · donne 16-75 con un ex partner · report del 25/11/2026, prospetto 1"
+    margine: 0.8
+    anni:
+      titolo: "Da partner o ex, ultimi 5 anni (16-70)"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_o_ex }
+        - { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_o_ex }
+        - { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_o_ex }
+      eta: "Le età sono le stesse nei tre anni (16-70)."
+      lettura: "In calo in ogni indagine, sempre oltre il margine d'errore."
+    limiti:
+      - "La base cambia: qui sono le donne che hanno avuto un ex, non tutte le donne."
+      - "I dati non dicono se la relazione è finita per la violenza."
+
+  - id: partner
+    chip: "Partner attuale"
+    etichetta: "Chi è l'autore"
+    base: "Su **100 donne che hanno un partner**"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, autore: partner_attuale }, colore: pieno, etichetta: "violenza dal partner attuale" }
+    titolo: "Dal partner attuale, **{n} su 100**."
+    testo: "Molto meno che dall'ex: la violenza nella coppia si concentra nelle relazioni finite."
+    fonte: "Istat 2025 · donne 16-75 con un partner · report del 25/11/2026, prospetto 1"
+    margine: 0.3
+    anni:
+      titolo: "Partner attuale, ultimi 5 anni (16-70)"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_attuale }
+        - { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_attuale }
+        - { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: partner_attuale }
+      eta: "Le età sono le stesse nei tre anni (16-70)."
+      lettura: "In calo in ogni indagine."
+    limiti:
+      - "Chi subisce violenza dal partner attuale può essere meno disposta a dirlo in intervista."
+
+  - id: nonpartner
+    chip: "Non partner"
+    etichetta: "Chi è l'autore"
+    base: "Su **100 donne** fra 16 e 75 anni"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, autore: non_partner }, colore: pieno, etichetta: "violenza da uomini non partner" }
+    valori:
+      sess14: { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: sessuale, autore: non_partner, decimali: 1 }
+      sess25: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: sessuale, autore: non_partner, decimali: 1 }
+    titolo: "Da uomini che non sono partner, **{n} donne su 100**."
+    testo: "Sconosciuti, conoscenti, colleghi, amici, parenti."
+    fonte: "Istat 2025 · donne 16-75 · report del 25/11/2026, prospetto 1"
+    margine: 1.0
+    anni:
+      titolo: "Non partner, ultimi 5 anni (16-70)"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: non_partner }
+        - { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: non_partner }
+        - { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, autore: non_partner }
+      eta: "Le età sono le stesse nei tre anni (16-70)."
+      lettura: "Non scende come quella da partner: fra 2014 e 2025 più o meno stabile. Solo la violenza sessuale da non partner sale ({sess14} → {sess25})."
+    limiti:
+      - "Il dettaglio per tipo di autore (sconosciuto, collega, parente…) esiste solo nel 2014."
+
+  - id: giovani
+    chip: "16-24 anni"
+    etichetta: "Chi è più esposta"
+    base: "Su **100 ragazze fra 16 e 24 anni**"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24" }, colore: pieno, etichetta: "negli ultimi 5 anni" }
+    confronto: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+    valori:
+      tutte: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale }
+      prima: { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24", decimali: 1 }
+      dopo: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24", decimali: 1 }
+      sess14: { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: sessuale, dimensione: eta, gruppo: "16-24", decimali: 1 }
+      sess25: { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: sessuale, dimensione: eta, gruppo: "16-24", decimali: 1 }
+    titolo: "Negli ultimi 5 anni, **più di 1 ragazza su 3** fra i 16 e i 24 anni."
+    testo: "Fra tutte le donne fino a 70 anni sono {tutte} su 100 (contorno)."
+    fonte: "Istat 2025 · donne 16-70 · ultimi 5 anni · report del 25/11/2026, prospetto 11"
+    margine: 3.5
+    anni:
+      titolo: "16-24 anni, ultimi 5 anni"
+      tappe:
+        - { anno: 2006, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24" }
+        - { anno: 2014, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24" }
+        - { anno: 2025, pop: tutte_16_70, periodo: ultimi_5_anni, forma: fisica_o_sessuale, dimensione: eta, gruppo: "16-24" }
+      eta: "Le età sono le stesse nei tre anni."
+      lettura: "È l'unica fascia d'età in aumento fra 2014 e 2025 (da {prima} a {dopo}, oltre il margine d'errore). Per la sola violenza sessuale: {sess14} → {sess25}."
+    limiti:
+      - "Più violenza o più capacità di riconoscerla e dirla? I dati non lo distinguono."
+      - "Per le 16-20enni i 5 anni sono più corti: si conta dai 16 anni."
+
+  - id: rifugiate
+    chip: "Rifugiate"
+    etichetta: "Chi è più esposta"
+    base: "Su **100 donne rifugiate**"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato, dimensione: cittadinanza, gruppo: rifugiate }, colore: scuro, etichetta: "stupro o tentato" }
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: cittadinanza, gruppo: rifugiate }, colore: pieno, etichetta: "altra violenza fisica o sessuale" }
+    confronto: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: cittadinanza, gruppo: italiana }
+    valori:
+      stupro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato, dimensione: cittadinanza, gruppo: rifugiate }
+      italiane: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: cittadinanza, gruppo: italiana }
+      straniere: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: cittadinanza, gruppo: straniera }
+      st_ita: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato, dimensione: cittadinanza, gruppo: italiana }
+      st_str: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: stupro_o_tentato, dimensione: cittadinanza, gruppo: straniera }
+    titolo: "Fra le donne rifugiate, **{n} su 100** hanno subìto violenza fisica o sessuale; **{stupro}** uno stupro o un tentato stupro."
+    testo: "Italiane {italiane} su 100 (contorno), straniere nel complesso {straniere}; stupro o tentato: italiane {st_ita}, straniere {st_str}."
+    fonte: "Istat 2025 · donne 16-75 · nella vita · report del 25/11/2026, prospetto 3"
+    margine: 6.8
+    anni:
+      solo_2025: true
+      lettura: "Non si confronta: nazionalità e rifugiate sono state rilevate solo nel 2025. Italiane e straniere esistono anche nel 2014, ma il campione delle straniere è cambiato."
+    limiti:
+      - "Rifugiate: 276 interviste, margine ampio (± 7 punti)."
+      - "Straniere intervistate di persona, italiane al telefono."
+      - "Fra nazionalità vicine (Romania, Filippine, Ucraina) le differenze stanno nel margine."
+
+  - id: salute
+    chip: "Salute"
+    etichetta: "Chi è più esposta"
+    base: "Su **100 donne con una malattia cronica**"
+    livelli:
+      - { filtro: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: malattie, gruppo: si }, colore: pieno, etichetta: "violenza nella vita" }
+    confronto: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: malattie, gruppo: "no" }
+    valori:
+      altre: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: malattie, gruppo: "no" }
+      gravi: { anno: 2025, pop: tutte_16_75, periodo: nella_vita, forma: fisica_o_sessuale, dimensione: limitazioni, gruppo: gravi }
+    titolo: "Fra le donne con una malattia cronica, **{n} su 100**; fra le altre {altre}."
+    testo: "Con limitazioni gravi nelle attività: {gravi} su 100."
+    fonte: "Istat 2025 · donne 16-75 · nella vita · report del 25/11/2026, prospetto 8"
+    margine: 2.2
+    anni:
+      solo_2025: true
+      lettura: "Non si confronta: salute e malattie croniche sono state chieste solo nel 2025."
+    limiti:
+      - "È un'associazione: la violenza può causare problemi di salute, e la salute fragile può esporre di più."
+
+non_dicono:
+  titolo: "Cosa i dati non dicono"
+  voci:
+    - "Sono violenze riferite in un'intervista: un numero che sale può essere più violenza o più donne che la riconoscono e la raccontano."
+    - "Italiane intervistate al telefono, straniere di persona."
+    - "Il 2025 «nella vita» copre 16-75 anni, il 2006 e il 2014 16-70."
+    - "Nel report 2025 alcuni valori non tornano con le tavole: non li usiamo."
+
+tutti_i_dati:
+  titolo: "I dati a disposizione"
+  testo: "Titolo di studio, lavoro, regioni 2014, ogni forma di violenza e ogni autore, anno per anno: tutto nella pagina della fonte, con l'infografica completa."
   fonte: istat-sicurezza-donne
-  filtro: { anno: 2025, periodo: nella_vita, indicatore: violenza, categoria: fisica_o_sessuale }
-  testo: "delle donne italiane fra 16 e 75 anni ha subito **violenza fisica o sessuale almeno una volta nella vita**. Negli ultimi cinque anni è successo all'{cinque} delle donne di 16–70 anni."
-  valori:
-    cinque: { fonte: istat-sicurezza-donne, filtro: { anno: 2025, periodo: ultimi_5_anni, indicatore: violenza_italiane, categoria: fisica_o_sessuale }, unita: percentuale }
-  nota: "Istat, indagine sulla sicurezza delle donne, primi risultati 2025. Per ora solo donne italiane; i risultati con le donne straniere sono attesi nel 2026."
-
-fonti:
-  titolo: "I dati con cui si risponde"
-  sottotitolo: "La fonte ha la sua infografica. Aprila per esplorare il dato."
-  voci:
-    - id: istat-sicurezza-donne
-      etichetta: "Istat · Sicurezza delle donne"
-      titolo: "Negli ultimi cinque anni la violenza è stabile nel complesso, ma cresce fra le più giovani"
-      anteprima:
-        descrizione: "Violenza fisica o sessuale negli ultimi 5 anni, ragazze di 16–24 anni (italiane)"
-        barre:
-          - { etichetta: "2014", filtro: { anno: 2014, periodo: ultimi_5_anni, indicatore: violenza_italiane, categoria: "fisica_o_sessuale|16-24" } }
-          - { etichetta: "2025", filtro: { anno: 2025, periodo: ultimi_5_anni, indicatore: violenza_italiane, categoria: "fisica_o_sessuale|16-24" } }
-        nota: "Totale donne 16–70: 11,2% nel 2014, 11,0% nel 2025."
-      piede: "Rilevazioni 2006, 2014, 2025"
-
-nuove_domande:
-  titolo: "Le domande che restano"
-  voci:
-    - "Perché lo sappiamo solo ogni dieci anni circa? Che cosa succede fra una rilevazione e l'altra?"
-    - "Quante delle donne che subiscono violenza chiedono aiuto? Lo racconta, in parte, la domanda «Quante chiedono aiuto?»."
+  collegamento: "Istat · Sicurezza delle donne · pagina della fonte"

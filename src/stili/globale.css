@@ -23,6 +23,8 @@
   --griglia: #E6E6E1;           /* binari delle barre, righe di tabella */
   --segnale: #8A4A12;           /* valori da notare (es. copertura bassa) */
   --lilla-medio: #B9A6CC;
+  --ombra: 0 18px 50px rgba(46, 23, 72, .16);   /* schede in primo piano (domanda 1) */
+  --velo: rgba(10, 10, 14, .35);               /* sfondo dietro le finestre */
   --pubblicato-fondo: #E6F0E8;
   --pubblicato-testo: #1E5631;
 

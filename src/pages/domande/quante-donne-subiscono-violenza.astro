@@ -1,0 +1,94 @@
+---
+// Domanda 1 come racconto a scorrimento: «Cento donne» (13/12/2026, dal mockup del 5/12).
+// Ogni passo è un dato Istat 2025 mostrato su 100 pallini; da ogni passo si apre una finestra con il confronto
+// 2006 · 2014 · 2025 e i limiti del dato. In fondo: cosa i dati non dicono e il rimando alla pagina della fonte
+// (lì resta l'infografica completa). Testi e filtri in contenuti/domande/1-quante-donne-subiscono-violenza.yaml;
+// i numeri vengono da dati/istat-sicurezza-donne/dati.csv. In contenuti/domande.yaml la domanda ha modello «racconto».
+import Layout from '../../componenti/Layout.astro';
+import Illustrazione from '../../componenti/Illustrazione.astro';
+import CentoDonne from '../../componenti/CentoDonne.astro';
+import { PER_DOMANDA } from '../../lib/illustrazioni.js';
+import { contenuto } from '../../lib/dati.js';
+import { prev, virgola } from '../../lib/sicurezza.js';
+import { url } from '../../lib/url.js';
+import { fmt } from '../../lib/testo.js';
+
+const t = contenuto('domande', '1-quante-donne-subiscono-violenza.yaml');
+
+// Un filtro del yaml → valore di dati.csv (la costruzione si ferma se manca).
+const val = ({ anno, pop, periodo, forma, autore, dimensione, gruppo }) =>
+  prev(String(anno), pop, periodo, forma, { autore, dimensione, gruppo });
+const scrivi = (f) => (f.decimali ? virgola(val(f), f.decimali) : String(Math.round(val(f))));
+
+const passi = t.passi.map((p) => {
+  // I livelli sono cumulativi: i pallini di ogni livello sono la differenza fra valori arrotondati.
+  let prima = 0;
+  const livelli = p.livelli.map((l) => {
+    const fino = Math.round(val(l.filtro));
+    const n = fino - prima;
+    prima = fino;
+    return { n, colore: l.colore, etichetta: l.etichetta };
+  });
+  const principale = p.numero ? p.valori[p.numero] : p.livelli.at(-1).filtro;
+  const n = Math.round(val(principale));
+  const sost = { n: String(n), ...Object.fromEntries(Object.entries(p.valori ?? {}).map(([k, f]) => [k, scrivi(f)])) };
+  const testo = (s = '') => s.replace(/\{(\w+)\}/g, (m, k) => {
+    if (!(k in sost)) throw new Error(`Domanda 1, passo ${p.id}: {${k}} non è fra i valori`);
+    return sost[k];
+  });
+  const margine = p.margine_testo ?? (p.margine !== undefined ? `± ${virgola(p.margine)} punti` : undefined);
+  const fonte = testo(p.fonte) + (p.margine !== undefined ? ` · ${virgola(val(principale))}% ± ${virgola(p.margine)}` : '');
+  const anni = p.anni.solo_2025
+    ? { solo2025: true, lettura: testo(p.anni.lettura) }
+    : { titolo: p.anni.titolo, valori: p.anni.tappe.map(val), eta: p.anni.eta, lettura: testo(p.anni.lettura) };
+  return {
+    id: p.id, chip: p.chip, etichetta: p.etichetta, base: fmt(p.base),
+    livelli, confronto: p.confronto ? Math.round(val(p.confronto)) : undefined, n,
+    titolo: fmt(testo(p.titolo)), testo: fmt(testo(p.testo)), fonte, margine, anni, limiti: p.limiti,
+  };
+});
+
+---
+<Layout titolo={t.domanda} descrizione={t.attacco} sezione="domande">
+  <section class="apertura con-disegno">
+    <div class="apertura-testo">
+      <a class="briciole" href={url('/')}>Le domande</a>
+      <h1 class="domanda-titolo">{t.domanda}</h1>
+      <p class="attacco" set:html={fmt(t.attacco)} />
+      <a class="inizia" href={`#${passi[0].id}`}>{t.inizia} <span aria-hidden="true">↓</span></a>
+    </div>
+    <Illustrazione nome={PER_DOMANDA[1]} />
+  </section>
+
+  <CentoDonne passi={passi} fonteAnni={t.fonte_anni} />
+
+  <section class="fine" aria-label="Limiti e fonti">
+    <div class="box">
+      <h2>{t.non_dicono.titolo}</h2>
+      <ul>{t.non_dicono.voci.map((v) => <li set:html={fmt(v)} />)}</ul>
+    </div>
+    <div class="box">
+      <h2>{t.tutti_i_dati.titolo}</h2>
+      <p set:html={fmt(t.tutti_i_dati.testo)} />
+      <a class="vai" href={url(`/fonti/${t.tutti_i_dati.fonte}/`)}>{t.tutti_i_dati.collegamento} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .domanda-titolo { font-size: clamp(36px, 6vw, 52px) !important; }
+  .inizia {
+    align-self: flex-start; display: inline-flex; gap: 8px; align-items: center;
+    background: var(--accento); color: var(--su-scuro); text-decoration: none; font-weight: 600;
+    border-radius: 999px; padding: 10px 22px;
+  }
+  .inizia:hover { background: var(--accento-scuro); color: var(--su-scuro); }
+  .apertura :global(.illustrazione svg) { border-radius: 28px; }
+
+  .fine { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spazio-schede); }
+  .box { background: var(--carta); border: 1px solid var(--bordo); border-radius: 28px; padding: var(--pad-pannello); display: flex; flex-direction: column; gap: 12px; }
+  .box h2 { font-size: 24px; }
+  .box ul { margin: 0; padding-left: 20px; color: var(--testo-2); display: flex; flex-direction: column; gap: 8px; }
+  .box p { color: var(--testo-2); }
+  .vai { font-weight: 600; margin-top: auto; }
+</style>
