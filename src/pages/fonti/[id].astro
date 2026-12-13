@@ -2,7 +2,6 @@
 // Pagina di una fonte: infografica (modello B), scheda, limiti, domande che restano.
 import Layout from '../../componenti/Layout.astro';
 import InfograficaFonte from '../../componenti/InfograficaFonte.astro';
-import { scheda } from '../../lib/dati.js';
 import { fontiPronte, fonte, domanda as trovaDomanda, dataEstesa as data } from '../../lib/registro.js';
 import { url } from '../../lib/url.js';
 
@@ -10,7 +9,7 @@ export function getStaticPaths() {
   return fontiPronte().map((f) => ({ params: { id: f.id } }));
 }
 
-const s = scheda(Astro.params.id);
+const s = fonte(Astro.params.id);
 const domanda = trovaDomanda(s.domanda);
 ---
 <Layout titolo={`${s.ente} · ${s.nome}`} descrizione={s.titolo_messaggio} sezione="fonti">
@@ -30,7 +29,7 @@ const domanda = trovaDomanda(s.domanda);
       <div><dt>Chi conta</dt><dd>{s.chi_conta}</dd></div>
       <div><dt>Da dove vengono i casi</dt><dd>{s.da_dove_vengono_i_casi}</dd></div>
       <div><dt>Che cosa viene contato</dt><dd>{s.cosa_viene_contato}</dd></div>
-      <div><dt>Quando esce</dt><dd>{s.cadenza.charAt(0).toUpperCase() + s.cadenza.slice(1)}. Ultimo aggiornamento: {data(s.ultimo_aggiornamento)}. Prossimo: {data(s.prossimo_aggiornamento)}.</dd></div>
+      <div><dt>Quando esce</dt><dd>{s.cadenza.charAt(0).toUpperCase() + s.cadenza.slice(1)}. Dati nel sito: {data(s.ultimo_aggiornamento)}. Ultima uscita della fonte: {data(s.ultima_uscita)}. Prossima: {data(s.prossimo_aggiornamento)}.</dd></div>
       <div><dt>Periodo coperto</dt><dd>{s.periodo_coperto}</dd></div>
       <div><dt>Licenza</dt><dd>{s.licenza === 'DA VERIFICARE' ? 'In via di definizione' : s.licenza}</dd></div>
     </dl>

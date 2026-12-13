@@ -7,9 +7,6 @@ domanda: 2
 periodo_coperto: "chiamate 2018-2025; vittime gennaio 2023 - dicembre 2025"
 ultimo_dato: "anno 2025"
 ultimo_aggiornamento: 2026-10-19       # tavole riviste; prima pubblicazione 4 settembre 2026
-ultima_verifica: 2026-11-16
-cadenza: "trimestrale"
-prossimo_aggiornamento: "DA VERIFICARE"   # tavole trimestrali 2026
 
 numero_principale: "61.303"
 titolo_messaggio: "Dal 2018 le chiamate al 1522 sono più che raddoppiate; nello stesso periodo il modo di registrarle è cambiato due volte"

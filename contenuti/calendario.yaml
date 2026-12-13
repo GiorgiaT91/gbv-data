@@ -1,0 +1,111 @@
+# Calendario delle fonti: quando ogni fonte ha pubblicato l'ultima volta e quando è attesa la prossima uscita.
+# È l'unico posto dove si aggiornano queste date. La pagina /calendario/ e le pagine delle fonti le leggono da qui.
+#
+# Campi:
+#   id                       come in fonti.yaml
+#   dove_controllare         la pagina della fonte da cui si vede se ci sono dati nuovi
+#   cadenza                  ogni quanto esce
+#   ogni_mese_il             (facoltativo) giorno fisso del mese: la prossima uscita viene calcolata da sola
+#   ultima_uscita            data dell'ultima pubblicazione della fonte (AAAA-MM-GG)
+#   cosa_e_uscito            che cosa è stato pubblicato quel giorno
+#   prossimo_aggiornamento   data (AAAA-MM-GG) oppure testo; ignorato se c'è ogni_mese_il
+#   ultima_verifica          giorno in cui si è controllata la pagina della fonte
+#
+# Se ultima_uscita è più recente della data dei dati nel sito (ultimo_aggiornamento in dati/<id>/scheda.yaml),
+# il calendario segnala che ci sono dati nuovi non ancora nel sito.
+
+- id: istat-sicurezza-donne
+  dove_controllare: "https://www.istat.it/comunicato-stampa/la-violenza-contro-le-donne-dentro-e-fuori-la-famiglia-2025/"
+  cadenza: "ogni otto-dieci anni circa"
+  ultima_uscita: 2026-11-25
+  cosa_e_uscito: "Report completo anno 2025, con le donne straniere, e tavole"
+  prossimo_aggiornamento: "nuova edizione non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: istat-stereotipi-adulti
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/stereotipi-e-utilizzo-dei-social/stereotipi/"
+  cadenza: "ogni cinque anni circa"
+  ultima_uscita: 2024-10-31
+  cosa_e_uscito: "Tavole per età, anno 2023"
+  prossimo_aggiornamento: "terza rilevazione nel 2026, data dei risultati non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: istat-stereotipi-ragazzi
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/stereotipi-e-utilizzo-dei-social/stereotipi/"
+  cadenza: "non indicata"
+  ultima_uscita: 2025-07-25
+  cosa_e_uscito: "Comunicato sul punto di vista di ragazze e ragazzi di 11-19 anni, dati 2023"
+  prossimo_aggiornamento: "data non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: istat-1522
+  dove_controllare: "https://www.istat.it/tavole-di-dati/il-numero-di-pubblica-utilita-1522-chi-chiama-perche-e-cosa-racconta-primi-tre-trimestri-2026/"
+  cadenza: "trimestrale"
+  ultima_uscita: 2026-11-26
+  cosa_e_uscito: "Tavole dei primi tre trimestri 2026"
+  prossimo_aggiornamento: "anno 2026, data non annunciata (l'anno 2025 è uscito il 4 settembre 2026)"
+  ultima_verifica: 2026-12-13
+
+- id: istat-centri-antiviolenza
+  dove_controllare: "https://www.istat.it/notizia/la-violenza-sulle-donne-nuovi-dati-istat-novembre-2026/"
+  cadenza: "annuale"
+  ultima_uscita: 2026-11-25
+  cosa_e_uscito: "Dati IstatData anni 2024 e 2025"
+  prossimo_aggiornamento: "report anno 2025, annunciato a breve il 25 novembre 2026"
+  ultima_verifica: 2026-12-13
+
+- id: istat-case-rifugio
+  dove_controllare: "https://www.istat.it/comunicato-stampa/le-case-rifugio-e-le-strutture-residenziali-non-specializzate-per-le-vittime-di-violenza-anno-2024/"
+  cadenza: "annuale"
+  ultima_uscita: 2026-05-25
+  cosa_e_uscito: "Case rifugio e strutture residenziali non specializzate, anno 2024"
+  prossimo_aggiornamento: "anno 2025, data non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: salute-pronto-soccorso
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/il-fenomeno/violenza-e-accesso-delle-donne-alle-strutture-ospedaliere/"
+  cadenza: "annuale, intorno al 25 novembre"
+  ultima_uscita: 2026-11-25
+  cosa_e_uscito: "Tavole pronto soccorso e ricoveri 2017-2025 (2025 provvisorio)"
+  prossimo_aggiornamento: "anno 2026, data non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: interno-reati-spia
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/il-percorso-giudiziario/denunce-forze-di-polizia/"
+  cadenza: "annuale, intorno al 25 novembre"
+  ultima_uscita: 2026-11-25
+  cosa_e_uscito: "Tavole denunce e vittime 2014-2024"
+  prossimo_aggiornamento: "anno 2025, data non annunciata"
+  ultima_verifica: 2026-12-13
+
+- id: giustizia-processi-condanne
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/il-percorso-giudiziario/"
+  cadenza: "irregolare, diversa per ogni passo"
+  ultima_uscita: 2026-11-25
+  cosa_e_uscito: "Tavole anno 2025: detenuti, misure di protezione e cautelari, minori nell'area penale"
+  prossimo_aggiornamento: "tribunali anno 2024, annunciati a breve il 25 novembre 2026"
+  ultima_verifica: 2026-12-13
+
+- id: istat-omicidi
+  dove_controllare: "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/il-fenomeno/omicidi-di-donne/"
+  cadenza: "annuale"
+  ultima_uscita: 2025-11-25
+  cosa_e_uscito: "Le vittime di omicidio, anno 2024"
+  prossimo_aggiornamento: "anno 2025, annunciato a breve il 25 novembre 2026"
+  ultima_verifica: 2026-12-13
+
+- id: interno-femminicidi
+  dove_controllare: "https://www.interno.gov.it/it/stampa-e-comunicazione/dati-e-statistiche/omicidi-volontari-femminicidi-e-violenza-genere"
+  cadenza: "trimestrale"
+  ultima_uscita: 2026-10-08
+  cosa_e_uscito: "Report gennaio-settembre 2026"
+  prossimo_aggiornamento: "anno 2026, data non annunciata (l'anno 2025 è uscito a gennaio 2026)"
+  ultima_verifica: 2026-12-13
+
+- id: nudm-osservatorio
+  dove_controllare: "https://osservatorionazionale.nonunadimeno.net/"
+  cadenza: "mensile, l'8 di ogni mese"
+  ogni_mese_il: 8
+  ultima_uscita: 2026-12-08
+  cosa_e_uscito: "Dati dal 1 gennaio all'8 dicembre 2026"
+  ultima_verifica: 2026-12-13

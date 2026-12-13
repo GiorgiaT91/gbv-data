@@ -29,11 +29,12 @@ const maiuscola = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
             <p class="ente">{f.ente.split(',')[0]}</p>
             <h3><a href={url(`/fonti/${f.id}/`)}>{f.nome}</a></h3>
             <dl>
-              <div><dt>Ultimo dato</dt><dd class="forte">{f.ultimo_dato ?? f.periodo_coperto}</dd></div>
-              <div><dt>Pubblicato</dt><dd>{dataEstesa(f.ultimo_aggiornamento)} <span class="fa">· {quantoFa(mesiFa(f.ultimo_aggiornamento, oggi))}</span></dd></div>
-              <div><dt>Prossimo atteso</dt><dd>{dataEstesa(f.prossimo_aggiornamento)}</dd></div>
+              <div><dt>Ultimo dato nel sito</dt><dd class="forte">{f.ultimo_dato ?? f.periodo_coperto}</dd></div>
+              <div><dt>Pubblicato</dt><dd>{dataEstesa(f.ultimo_aggiornamento)}{mesiFa(f.ultimo_aggiornamento, oggi) !== null && <span class="fa"> · {quantoFa(mesiFa(f.ultimo_aggiornamento, oggi))}</span>}</dd></div>
+              <div><dt>Ultima uscita della fonte</dt><dd>{dataEstesa(f.ultima_uscita)}{f.cosa_e_uscito && <span> · {f.cosa_e_uscito}</span>}{f.dati_nuovi && <span class="nuovi">Non ancora nel sito</span>}</dd></div>
+              <div><dt>Prossima uscita attesa</dt><dd>{dataEstesa(f.prossimo_aggiornamento)}</dd></div>
               <div><dt>Cadenza</dt><dd>{maiuscola(f.cadenza)}</dd></div>
-              <div><dt>Ultima verifica</dt><dd>{dataEstesa(f.ultima_verifica)}</dd></div>
+              <div><dt>Ultima verifica</dt><dd>{dataEstesa(f.ultima_verifica)}{f.dove_controllare && <span> · <a href={f.dove_controllare}>pagina della fonte</a></span>}</dd></div>
             </dl>
           </article>
         ))}
@@ -46,7 +47,12 @@ const maiuscola = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
       <h2>Fonti in lavorazione</h2>
       <p class="sottotitolo">Entrano nel calendario quando la loro pagina viene pubblicata.</p>
       <ul class="in-lavorazione">
-        {inLavorazione.map((f) => <li>{f.ente} · {f.nome}</li>)}
+        {inLavorazione.map((f) => (
+          <li>
+            {f.ente} · {f.nome}
+            {f.ultima_uscita && <span class="uscite"> · ultima uscita {dataEstesa(f.ultima_uscita)}{f.cosa_e_uscito && ` (${f.cosa_e_uscito})`}; prossima: {dataEstesa(f.prossimo_aggiornamento)}</span>}
+          </li>
+        ))}
       </ul>
     </section>
   )}
@@ -63,5 +69,7 @@ const maiuscola = (s = '') => s.charAt(0).toUpperCase() + s.slice(1);
   dd { margin: 0; color: var(--testo-2); font-size: 15px; }
   .forte { font-family: var(--titoli); font-size: 20px; font-weight: 600; color: var(--testo); }
   .fa { color: var(--attenzione); font-weight: 500; }
+  .nuovi { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--limiti-fondo); color: var(--limiti-titolo); }
+  .uscite { color: var(--testo-3); }
   .in-lavorazione { margin: 0; padding-left: 20px; color: var(--testo-2); display: flex; flex-direction: column; gap: 6px; }
 </style>
